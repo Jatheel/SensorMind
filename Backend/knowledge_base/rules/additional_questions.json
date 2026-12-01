@@ -1,0 +1,207 @@
+[
+  {
+    "id": "R071",
+    "category": "additional_questions",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "mapping"
+        },
+        {
+          "attribute": "mapping",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "mapping"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Map dimensionality is unresolved and determines appropriate sensing candidates.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R072",
+    "category": "additional_questions",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "mapping"
+        },
+        {
+          "attribute": "mapping",
+          "value": "none"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "requirement_conflict",
+        "value": "exploration_mapping_none"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "In the defined exploration use case, no mapping conflicts with the inferred mapping requirement; clarify the objective.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R073",
+    "category": "additional_questions",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "no"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "existing_sensors"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Evaluation requires knowing what sensors are actually installed.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R074",
+    "category": "additional_questions",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "human_interaction",
+              "value": "frequent"
+            },
+            {
+              "attribute": "operating_speed",
+              "value": "high"
+            },
+            {
+              "attribute": "navigation_type",
+              "value": "exploration"
+            }
+          ]
+        },
+        {
+          "attribute": "obstacle_detection",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "obstacle_detection"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Clarify obstacle detection needs when the operating scenario makes them important.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R075",
+    "category": "additional_questions",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "odometry"
+        },
+        {
+          "attribute": "localization_accuracy",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "localization_accuracy"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "A localization accuracy target is needed for meaningful later feasibility checks.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R076",
+    "category": "additional_questions",
+    "when": {
+      "all": [
+        {
+          "attribute": "risk",
+          "value": "passive_vision"
+        },
+        {
+          "any": [
+            {
+              "attribute": "requirement",
+              "value": "colour_vision"
+            },
+            {
+              "attribute": "object_recognition",
+              "value": "required"
+            }
+          ]
+        },
+        {
+          "attribute": "candidate_sensor",
+          "value": "rgb_camera"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "illumination_or_active_vision"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "Do not drop a required colour/recognition function simply because passive vision is at risk; investigate lighting or suitable vision mitigations.",
+    "source_ids": [
+      "SRC01",
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

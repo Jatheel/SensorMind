@@ -1,0 +1,310 @@
+[
+  {
+    "id": "R059",
+    "category": "missing_info",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "any": [
+                {
+                  "attribute": "candidate_sensor",
+                  "value": "lidar_2d"
+                },
+                {
+                  "attribute": "existing_sensor",
+                  "value": "lidar_2d"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "attribute": "candidate_sensor",
+                  "value": "depth_camera"
+                },
+                {
+                  "attribute": "existing_sensor",
+                  "value": "depth_camera"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "attribute": "candidate_sensor",
+                  "value": "optical_tof"
+                },
+                {
+                  "attribute": "existing_sensor",
+                  "value": "optical_tof"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "attribute": "transparent_obstacles",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "transparent_obstacles"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Transparency can affect the optical candidates under investigation.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R060",
+    "category": "missing_info",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "any": [
+                {
+                  "attribute": "candidate_sensor",
+                  "value": "rgb_camera"
+                },
+                {
+                  "attribute": "existing_sensor",
+                  "value": "rgb_camera"
+                }
+              ]
+            },
+            {
+              "attribute": "requirement",
+              "value": "colour_vision"
+            },
+            {
+              "attribute": "object_recognition",
+              "value": "required"
+            },
+            {
+              "attribute": "requirement",
+              "value": "odometry"
+            }
+          ]
+        },
+        {
+          "attribute": "lighting",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "lighting"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Lighting helps evaluate passive visual sensing options.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R061",
+    "category": "missing_info",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "wheel_encoder"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "wheel_encoder"
+            }
+          ]
+        },
+        {
+          "attribute": "floor_condition",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "floor_condition"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Floor conditions help assess wheel odometry reliability.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R062",
+    "category": "missing_info",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "lidar_2d"
+            },
+            {
+              "attribute": "candidate_sensor",
+              "value": "rgb_camera"
+            },
+            {
+              "attribute": "candidate_sensor",
+              "value": "depth_camera"
+            },
+            {
+              "attribute": "candidate_sensor",
+              "value": "ultrasonic"
+            },
+            {
+              "attribute": "candidate_sensor",
+              "value": "ir_reflectance"
+            },
+            {
+              "attribute": "candidate_sensor",
+              "value": "imu"
+            },
+            {
+              "attribute": "candidate_sensor",
+              "value": "wheel_encoder"
+            },
+            {
+              "attribute": "candidate_sensor",
+              "value": "optical_tof"
+            },
+            {
+              "attribute": "existing_configuration_known",
+              "value": "yes"
+            }
+          ]
+        },
+        {
+          "attribute": "budget",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "budget"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Budget information is needed before economic feasibility can be assessed.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R063",
+    "category": "missing_info",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "any": [
+                {
+                  "attribute": "candidate_sensor",
+                  "value": "rgb_camera"
+                },
+                {
+                  "attribute": "existing_sensor",
+                  "value": "rgb_camera"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "attribute": "candidate_sensor",
+                  "value": "depth_camera"
+                },
+                {
+                  "attribute": "existing_sensor",
+                  "value": "depth_camera"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "attribute": "processing_capacity",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "processing_capacity"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Vision and depth processing require workload and controller checks.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R064",
+    "category": "missing_info",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "line_detection"
+        },
+        {
+          "attribute": "line_contrast",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "question_needed",
+        "value": "line_contrast"
+      }
+    ],
+    "priority": 65,
+    "certainty_factor": null,
+    "explanation": "Measured line contrast is necessary for assessing reflectance sensing.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

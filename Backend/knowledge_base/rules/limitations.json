@@ -1,0 +1,401 @@
+[
+  {
+    "id": "R031",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "lidar_2d"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "lidar_2d"
+            }
+          ]
+        },
+        {
+          "attribute": "risk",
+          "value": "optical_detection"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "lidar_optical_returns"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "optical_target_detection"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "A scanning LiDAR may miss or mismeasure some transparent or reflective targets.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R032",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "rgb_camera"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "rgb_camera"
+            }
+          ]
+        },
+        {
+          "attribute": "risk",
+          "value": "passive_vision"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "passive_rgb_low_light"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "Low or variable lighting can degrade passive RGB perception.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R033",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "attribute": "existing_only",
+          "value": "wheel_encoder"
+        },
+        {
+          "attribute": "requirement",
+          "value": "odometry"
+        },
+        {
+          "attribute": "risk",
+          "value": "wheel_slip"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "encoder_only_slip"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "An encoder-only installed configuration can accumulate localization errors when wheels slip.",
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R034",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "attribute": "existing_only",
+          "value": "imu"
+        },
+        {
+          "attribute": "requirement",
+          "value": "odometry"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "imu_only_drift"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "An IMU alone does not establish accurate long-term position because integration errors accumulate.",
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R035",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_only",
+          "value": "ultrasonic"
+        },
+        {
+          "any": [
+            {
+              "attribute": "mapping",
+              "value": "2d"
+            },
+            {
+              "attribute": "mapping",
+              "value": "3d"
+            }
+          ]
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_blocker",
+        "value": "fixed_proximity_only_geometric_mapping"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "Under this project scope, ordinary fixed ultrasonic proximity modules alone are not accepted as a geometric mapping system; rotating or specialized sonar mapping is outside this model.",
+    "source_ids": [
+      "SRC01",
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R036",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "any": [
+                {
+                  "attribute": "candidate_sensor",
+                  "value": "ir_reflectance"
+                },
+                {
+                  "attribute": "existing_sensor",
+                  "value": "ir_reflectance"
+                }
+              ]
+            },
+            {
+              "attribute": "requirement",
+              "value": "line_detection"
+            }
+          ]
+        },
+        {
+          "attribute": "risk",
+          "value": "line_detection"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "reflectance_low_contrast"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "line_contrast_measurement"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "Verify that line and floor readings can actually be distinguished.",
+    "source_ids": [
+      "SRC03"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R037",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "lidar_2d"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "lidar_2d"
+            }
+          ]
+        },
+        {
+          "attribute": "requirement",
+          "value": "vertical_coverage"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "single_scan_plane"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "vertical_coverage"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "A single 2D scan plane can miss obstacles outside that plane.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R038",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "depth_camera"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "depth_camera"
+            }
+          ]
+        },
+        {
+          "attribute": "risk",
+          "value": "optical_detection"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "depth_optical_surfaces"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "depth_model_target_test"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "Depth camera performance on reflective and transparent targets depends on the model and technology.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R039",
+    "category": "limitations",
+    "when": {
+      "any": [
+        {
+          "attribute": "candidate_sensor",
+          "value": "optical_tof"
+        },
+        {
+          "attribute": "existing_sensor",
+          "value": "optical_tof"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "tof_range_and_fov"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "Verify the actual ToF module range, target response and field of view.",
+    "source_ids": [
+      "SRC04"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R040",
+    "category": "limitations",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "ultrasonic"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "ultrasonic"
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "attribute": "mapping",
+              "value": "2d"
+            },
+            {
+              "attribute": "mapping",
+              "value": "3d"
+            }
+          ]
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "warning",
+        "value": "ultrasonic_limited_geometry"
+      }
+    ],
+    "priority": 80,
+    "certainty_factor": null,
+    "explanation": "Ordinary fixed proximity sensors have limited geometric detail; they can still be useful as complements.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

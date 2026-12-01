@@ -1,0 +1,27 @@
+{
+  "SRC01": {
+    "title": "A Review of Sensing Technologies for Indoor Autonomous Mobile Robots (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10893033/",
+    "scope": "General indoor sensing, mapping, localization, sensor limitations and fusion."
+  },
+  "SRC02": {
+    "title": "Nav2: Smoothing Odometry using Robot Localization",
+    "url": "https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/odom/setup_robot_localization/",
+    "scope": "Encoder and IMU odometry, EKF integration."
+  },
+  "SRC03": {
+    "title": "Pololu QTR Reflectance Sensor Application Note",
+    "url": "https://www.pololu.com/docs/0j13/all",
+    "scope": "Reflectance sensing and line following; product family example."
+  },
+  "SRC04": {
+    "title": "STMicroelectronics VL53L1X product information",
+    "url": "https://www.st.com/en/imaging-and-photonics-solutions/vl53l1x.html",
+    "scope": "Compact optical ToF example; check specific module datasheet for range and field of view."
+  },
+  "POLICY01": {
+    "title": "SensorMind draft knowledge engineering policies",
+    "url": null,
+    "scope": "Proposed requirements, questioning and verification policies; not an external source or validated engineering standard."
+  }
+}

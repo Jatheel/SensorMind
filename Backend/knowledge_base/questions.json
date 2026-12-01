@@ -1,0 +1,312 @@
+{
+  "robot_type": {
+    "text": "What type of indoor mobile robot are you developing?",
+    "why": "The robot task helps identify relevant perception requirements.",
+    "input_type": "single",
+    "options": [
+      "warehouse",
+      "delivery",
+      "educational",
+      "line_follower",
+      "unknown"
+    ]
+  },
+  "navigation_type": {
+    "text": "How will the robot navigate?",
+    "why": "Exploration and map-based navigation need different localization capabilities.",
+    "input_type": "single",
+    "options": [
+      "fixed_path",
+      "predefined_map",
+      "exploration",
+      "unknown"
+    ]
+  },
+  "operating_speed": {
+    "text": "What is its intended operating speed?",
+    "why": "Sensing latency and stopping distance matter as speed increases.",
+    "input_type": "single",
+    "options": [
+      "low",
+      "medium",
+      "high",
+      "unknown"
+    ]
+  },
+  "area_size": {
+    "text": "How large is the operating area?",
+    "why": "The sensor range and mapping approach must suit the area.",
+    "input_type": "single",
+    "options": [
+      "small",
+      "medium",
+      "large",
+      "unknown"
+    ]
+  },
+  "human_interaction": {
+    "text": "Will people frequently share the robot workspace?",
+    "why": "Human presence requires an explicit obstacle-risk assessment.",
+    "input_type": "single",
+    "options": [
+      "low",
+      "frequent",
+      "unknown"
+    ]
+  },
+  "obstacle_detection": {
+    "text": "Is obstacle detection a required function?",
+    "why": "This determines whether proximity and coverage need evaluation. Optional is not a safety exemption.",
+    "input_type": "single",
+    "options": [
+      "required",
+      "optional",
+      "unknown"
+    ]
+  },
+  "mapping": {
+    "text": "What type of mapping is required?",
+    "why": "Planar geometric mapping and spatial mapping have different sensing needs.",
+    "input_type": "single",
+    "options": [
+      "none",
+      "2d",
+      "3d",
+      "unknown"
+    ]
+  },
+  "localization": {
+    "text": "Does the robot need localization?",
+    "why": "Localization often needs motion estimates and external reference information.",
+    "input_type": "single",
+    "options": [
+      "required",
+      "optional",
+      "unknown"
+    ]
+  },
+  "object_recognition": {
+    "text": "Does the robot need visual object recognition?",
+    "why": "Visual identity cannot generally be inferred from simple proximity measurements.",
+    "input_type": "single",
+    "options": [
+      "required",
+      "optional",
+      "unknown"
+    ]
+  },
+  "colour_recognition": {
+    "text": "Does the robot need colour recognition?",
+    "why": "Colour-sensitive imaging may be needed.",
+    "input_type": "single",
+    "options": [
+      "required",
+      "optional",
+      "unknown"
+    ]
+  },
+  "line_following": {
+    "text": "Must the robot follow a marked line?",
+    "why": "Marked-path tracking may be possible with reflectance sensing.",
+    "input_type": "single",
+    "options": [
+      "required",
+      "optional",
+      "unknown"
+    ]
+  },
+  "lighting": {
+    "text": "What are the lighting conditions?",
+    "why": "Passive RGB vision can be sensitive to illumination.",
+    "input_type": "single",
+    "options": [
+      "bright",
+      "normal",
+      "low",
+      "variable",
+      "unknown"
+    ]
+  },
+  "transparent_obstacles": {
+    "text": "Are transparent obstacles such as glass present?",
+    "why": "Some optical ranging systems may miss or mismeasure such targets.",
+    "input_type": "single",
+    "options": [
+      "present",
+      "absent",
+      "unknown"
+    ]
+  },
+  "reflective_surfaces": {
+    "text": "Are strongly reflective surfaces present?",
+    "why": "Optical measurements can depend on surface properties.",
+    "input_type": "single",
+    "options": [
+      "present",
+      "absent",
+      "unknown"
+    ]
+  },
+  "floor_condition": {
+    "text": "What is the floor condition?",
+    "why": "Wheel slip and uneven floors affect motion estimation.",
+    "input_type": "single",
+    "options": [
+      "smooth",
+      "slippery",
+      "uneven",
+      "unknown"
+    ]
+  },
+  "dust": {
+    "text": "How much dust is expected?",
+    "why": "Optical windows and measurements may be affected by contamination.",
+    "input_type": "single",
+    "options": [
+      "low",
+      "high",
+      "unknown"
+    ]
+  },
+  "overhanging_obstacles": {
+    "text": "Are overhanging obstacles present?",
+    "why": "A single scanning plane can miss obstacles at other heights.",
+    "input_type": "single",
+    "options": [
+      "present",
+      "absent",
+      "unknown"
+    ]
+  },
+  "budget": {
+    "text": "What is the relative sensor budget?",
+    "why": "This is a preference until actual model prices and limits are known.",
+    "input_type": "single",
+    "options": [
+      "low",
+      "medium",
+      "high",
+      "unknown"
+    ]
+  },
+  "processing_capacity": {
+    "text": "What processing capacity is available?",
+    "why": "Vision and mapping workloads require implementation-specific checks.",
+    "input_type": "single",
+    "options": [
+      "low",
+      "medium",
+      "high",
+      "unknown"
+    ]
+  },
+  "power_availability": {
+    "text": "How much power is available?",
+    "why": "Power constraints must be verified against actual sensor specifications.",
+    "input_type": "single",
+    "options": [
+      "limited",
+      "adequate",
+      "unknown"
+    ]
+  },
+  "mounting_space": {
+    "text": "How much mounting space is available?",
+    "why": "Sensor size, placement and coverage need verification.",
+    "input_type": "single",
+    "options": [
+      "limited",
+      "adequate",
+      "unknown"
+    ]
+  },
+  "localization_accuracy": {
+    "text": "What localization accuracy is needed?",
+    "why": "The accuracy target must eventually be quantified and tested.",
+    "input_type": "single",
+    "options": [
+      "basic",
+      "moderate",
+      "high",
+      "unknown"
+    ]
+  },
+  "detection_coverage": {
+    "text": "What obstacle detection coverage is required?",
+    "why": "A local ranging module does not automatically provide surrounding coverage.",
+    "input_type": "single",
+    "options": [
+      "front",
+      "surrounding",
+      "unknown"
+    ]
+  },
+  "reliability": {
+    "text": "What reliability level is expected?",
+    "why": "Higher reliability motivates complementary sensing and failure analysis.",
+    "input_type": "single",
+    "options": [
+      "standard",
+      "high",
+      "unknown"
+    ]
+  },
+  "redundancy": {
+    "text": "Is sensing redundancy required?",
+    "why": "Complementary modalities may address different failure modes.",
+    "input_type": "single",
+    "options": [
+      "required",
+      "optional",
+      "unknown"
+    ]
+  },
+  "existing_sensors": {
+    "text": "Which sensor categories are currently installed?",
+    "why": "Evaluation must distinguish installed sensors from suggested candidates. Use an empty list for no sensors or unknown if not known.",
+    "input_type": "multiple",
+    "options": [
+      "lidar_2d",
+      "rgb_camera",
+      "depth_camera",
+      "ultrasonic",
+      "ir_reflectance",
+      "imu",
+      "wheel_encoder",
+      "optical_tof",
+      "unknown"
+    ]
+  },
+  "observed_limitation": {
+    "text": "Which problem have you observed?",
+    "why": "Observed symptoms guide evaluation; they do not prove a particular cause.",
+    "input_type": "single",
+    "options": [
+      "drift",
+      "missed_obstacles",
+      "poor_vision",
+      "other",
+      "unknown"
+    ]
+  },
+  "line_contrast": {
+    "text": "Is there good contrast between the line and floor?",
+    "why": "Reflectance sensing requires measurable contrast.",
+    "input_type": "single",
+    "options": [
+      "high",
+      "low",
+      "unknown"
+    ]
+  },
+  "hardware_compatibility": {
+    "text": "Has hardware interface compatibility been checked?",
+    "why": "Model-specific interface incompatibility blocks the assessed configuration. Evaluation mode only.",
+    "input_type": "single",
+    "options": [
+      "verified",
+      "incompatible",
+      "unknown"
+    ]
+  }
+}

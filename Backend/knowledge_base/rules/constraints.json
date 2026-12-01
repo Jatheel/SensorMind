@@ -1,0 +1,290 @@
+[
+  {
+    "id": "R051",
+    "category": "constraints",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "yes"
+        },
+        {
+          "attribute": "processing_fit",
+          "value": "fails"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_blocker",
+        "value": "processing"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "Verified processing demand exceeds the available capacity.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R052",
+    "category": "constraints",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "yes"
+        },
+        {
+          "attribute": "budget_fit",
+          "value": "fails"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_blocker",
+        "value": "budget"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "Verified cost exceeds the mandatory budget.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R053",
+    "category": "constraints",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "yes"
+        },
+        {
+          "attribute": "power_fit",
+          "value": "fails"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_blocker",
+        "value": "power"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "Verified power demand exceeds the mandatory limit.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R054",
+    "category": "constraints",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "yes"
+        },
+        {
+          "attribute": "mounting_fit",
+          "value": "fails"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_blocker",
+        "value": "mounting"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "Verified mounting requirements cannot be met.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R055",
+    "category": "constraints",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "yes"
+        },
+        {
+          "attribute": "hardware_compatibility",
+          "value": "incompatible"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_blocker",
+        "value": "hardware_interface"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "Verified interface incompatibility blocks the assessed installed configuration.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R056",
+    "category": "constraints",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "yes"
+        },
+        {
+          "attribute": "coverage_fit",
+          "value": "fails"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_blocker",
+        "value": "coverage"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "A verified mandatory coverage requirement is not met.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R057",
+    "category": "constraints",
+    "when": {
+      "all": [
+        {
+          "attribute": "mode",
+          "value": "evaluation"
+        },
+        {
+          "attribute": "existing_configuration_known",
+          "value": "yes"
+        },
+        {
+          "any": [
+            {
+              "attribute": "safety_verification",
+              "value": "unknown"
+            },
+            {
+              "attribute": "safety_verification",
+              "value": "not_verified"
+            }
+          ]
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "evaluation_status",
+        "value": "provisional"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "safety_performance"
+      }
+    ],
+    "priority": 100,
+    "certainty_factor": null,
+    "explanation": "Safety-related performance has not been verified; no deployment approval is possible.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R058",
+    "category": "constraints",
+    "when": {
+      "any": [
+        {
+          "attribute": "budget",
+          "value": "low"
+        },
+        {
+          "attribute": "power_availability",
+          "value": "limited"
+        },
+        {
+          "attribute": "mounting_space",
+          "value": "limited"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "preference_policy",
+        "value": "prefer_simpler_feasible"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "resource_specifications"
+      }
+    ],
+    "priority": 40,
+    "certainty_factor": null,
+    "explanation": "Limited budget, power or mounting space motivates simpler feasible candidates; check actual model resources rather than automatically rejecting a sensor.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

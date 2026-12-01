@@ -1,0 +1,128 @@
+{
+  "lidar_2d": {
+    "name": "2D scanning LiDAR",
+    "capabilities": [
+      "geometric_scan",
+      "planar_range"
+    ],
+    "limitations": [
+      "transparent_reflective_surfaces",
+      "single_scan_plane"
+    ],
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  },
+  "rgb_camera": {
+    "name": "Passive RGB camera",
+    "capabilities": [
+      "colour_image",
+      "visual_features"
+    ],
+    "limitations": [
+      "low_light",
+      "glare",
+      "motion_blur"
+    ],
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  },
+  "depth_camera": {
+    "name": "Depth / RGB-D camera",
+    "capabilities": [
+      "spatial_depth"
+    ],
+    "limitations": [
+      "model_dependent_optical_errors",
+      "limited_field_of_view"
+    ],
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  },
+  "ultrasonic": {
+    "name": "Fixed ultrasonic proximity sensor",
+    "capabilities": [
+      "local_proximity"
+    ],
+    "limitations": [
+      "limited_angular_detail",
+      "acoustic_surface_effects"
+    ],
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  },
+  "ir_reflectance": {
+    "name": "IR reflectance array",
+    "capabilities": [
+      "line_contrast"
+    ],
+    "limitations": [
+      "low_contrast",
+      "mounting_distance"
+    ],
+    "source_ids": [
+      "SRC03"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  },
+  "imu": {
+    "name": "Inertial measurement unit",
+    "capabilities": [
+      "angular_motion",
+      "acceleration"
+    ],
+    "limitations": [
+      "bias_drift",
+      "vibration"
+    ],
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  },
+  "wheel_encoder": {
+    "name": "Wheel encoder",
+    "capabilities": [
+      "wheel_odometry"
+    ],
+    "limitations": [
+      "wheel_slip",
+      "calibration"
+    ],
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  },
+  "optical_tof": {
+    "name": "Compact optical ToF module",
+    "capabilities": [
+      "local_proximity"
+    ],
+    "limitations": [
+      "range_and_field_of_view",
+      "optical_target_effects"
+    ],
+    "source_ids": [
+      "SRC04"
+    ],
+    "validation_status": "draft",
+    "note": "Category-level description only; verify actual device specifications."
+  }
+}

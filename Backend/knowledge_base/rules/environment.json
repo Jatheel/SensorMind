@@ -1,0 +1,232 @@
+[
+  {
+    "id": "R009",
+    "category": "environment",
+    "when": {
+      "any": [
+        {
+          "attribute": "lighting",
+          "value": "low"
+        },
+        {
+          "attribute": "lighting",
+          "value": "variable"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "risk",
+        "value": "passive_vision"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Passive vision may degrade in poor or changing illumination.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R010",
+    "category": "environment",
+    "when": {
+      "attribute": "transparent_obstacles",
+      "value": "present"
+    },
+    "then": [
+      {
+        "attribute": "risk",
+        "value": "optical_detection"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Transparent targets can cause unreliable optical returns in some sensors.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R011",
+    "category": "environment",
+    "when": {
+      "attribute": "reflective_surfaces",
+      "value": "present"
+    },
+    "then": [
+      {
+        "attribute": "risk",
+        "value": "optical_detection"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Reflective targets may cause model-dependent optical ranging errors.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R012",
+    "category": "environment",
+    "when": {
+      "attribute": "floor_condition",
+      "value": "slippery"
+    },
+    "then": [
+      {
+        "attribute": "risk",
+        "value": "wheel_slip"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Wheel slip can invalidate assumptions in wheel odometry.",
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R013",
+    "category": "environment",
+    "when": {
+      "attribute": "floor_condition",
+      "value": "uneven"
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "motion_and_mounting"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Review mechanical mounting and motion estimation on uneven floors.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R014",
+    "category": "environment",
+    "when": {
+      "attribute": "dust",
+      "value": "high"
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "optical_contamination"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Inspect optical window contamination and suitable enclosure specifications.",
+    "source_ids": [
+      "SRC01",
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R015",
+    "category": "environment",
+    "when": {
+      "attribute": "overhanging_obstacles",
+      "value": "present"
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "vertical_coverage"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Obstacles at different heights motivate vertical sensing coverage checks.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R016",
+    "category": "environment",
+    "when": {
+      "attribute": "area_size",
+      "value": "large"
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "sensor_range"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Check actual sensing range and coverage for the operating area.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R017",
+    "category": "environment",
+    "when": {
+      "attribute": "operating_speed",
+      "value": "high"
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "latency_and_stopping_distance"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "High speed requires separate sensing latency and stopping-distance checks.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R018",
+    "category": "environment",
+    "when": {
+      "attribute": "line_contrast",
+      "value": "low"
+    },
+    "then": [
+      {
+        "attribute": "risk",
+        "value": "line_detection"
+      }
+    ],
+    "priority": 90,
+    "certainty_factor": null,
+    "explanation": "Low measured contrast can make reflectance line discrimination difficult.",
+    "source_ids": [
+      "SRC03"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

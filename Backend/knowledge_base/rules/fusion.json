@@ -1,0 +1,386 @@
+[
+  {
+    "id": "R041",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "odometry"
+        },
+        {
+          "attribute": "candidate_sensor",
+          "value": "wheel_encoder"
+        },
+        {
+          "attribute": "candidate_sensor",
+          "value": "imu"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "fusion_candidate",
+        "value": "encoder_imu"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "calibration_and_time_sync"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Consider complementary encoder and IMU integration; verify calibration, time synchronization and measurement quality.",
+    "source_ids": [
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R042",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "attribute": "candidate_sensor",
+          "value": "lidar_2d"
+        },
+        {
+          "attribute": "fusion_candidate",
+          "value": "encoder_imu"
+        },
+        {
+          "any": [
+            {
+              "attribute": "mapping",
+              "value": "2d"
+            },
+            {
+              "attribute": "navigation_type",
+              "value": "predefined_map"
+            }
+          ]
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_configuration",
+        "value": "lidar_odometry"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "A planar geometric sensing and odometry combination is worth evaluating.",
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R043",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "attribute": "visual_localization_candidate",
+          "value": "yes"
+        },
+        {
+          "attribute": "fusion_candidate",
+          "value": "encoder_imu"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_configuration",
+        "value": "visual_odometry"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Consider a visual localization candidate with complementary motion sensors.",
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R044",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "attribute": "candidate_sensor",
+          "value": "depth_camera"
+        },
+        {
+          "attribute": "fusion_candidate",
+          "value": "encoder_imu"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_configuration",
+        "value": "depth_odometry"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Consider spatial depth sensing with wheel and inertial motion measurements.",
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R045",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "lidar_2d"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "lidar_2d"
+            }
+          ]
+        },
+        {
+          "attribute": "risk",
+          "value": "optical_detection"
+        },
+        {
+          "attribute": "supports_local_proximity",
+          "value": "ultrasonic"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "ultrasonic"
+      },
+      {
+        "attribute": "candidate_configuration",
+        "value": "lidar_ultrasonic"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "complementary_target_test"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Ultrasonic sensing may complement optical detection on some difficult targets; performance needs testing.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R046",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "candidate_sensor",
+              "value": "lidar_2d"
+            },
+            {
+              "attribute": "existing_sensor",
+              "value": "lidar_2d"
+            }
+          ]
+        },
+        {
+          "attribute": "requirement",
+          "value": "vertical_coverage"
+        },
+        {
+          "attribute": "supports_spatial_depth",
+          "value": "depth_camera"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "depth_camera"
+      },
+      {
+        "attribute": "candidate_configuration",
+        "value": "lidar_depth"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "vertical_coverage"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Consider additional depth sensing for obstacles above or below a scan plane.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R047",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "attribute": "candidate_configuration",
+          "value": "line_basic"
+        },
+        {
+          "attribute": "obstacle_detection",
+          "value": "required"
+        },
+        {
+          "attribute": "candidate_sensor",
+          "value": "ultrasonic"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_configuration",
+        "value": "line_proximity"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Consider local proximity sensing in addition to line detection; actual obstacle coverage still needs validation.",
+    "source_ids": [
+      "SRC01",
+      "SRC03"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R048",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "attribute": "mapping",
+          "value": "2d"
+        },
+        {
+          "attribute": "requirement",
+          "value": "colour_vision"
+        },
+        {
+          "attribute": "candidate_sensor",
+          "value": "lidar_2d"
+        },
+        {
+          "attribute": "candidate_sensor",
+          "value": "rgb_camera"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_configuration",
+        "value": "lidar_rgb"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Geometric scanning and RGB imaging can address different requirements.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R049",
+    "category": "fusion",
+    "when": {
+      "attribute": "fusion_candidate",
+      "value": "encoder_imu"
+    },
+    "then": [
+      {
+        "attribute": "fusion_method",
+        "value": "ekf"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "An EKF-based odometry integration approach is a candidate for compatible measurements.",
+    "source_ids": [
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R050",
+    "category": "fusion",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "robustness_review"
+        },
+        {
+          "any": [
+            {
+              "attribute": "fusion_candidate",
+              "value": "encoder_imu"
+            },
+            {
+              "attribute": "candidate_configuration",
+              "value": "lidar_ultrasonic"
+            },
+            {
+              "attribute": "candidate_configuration",
+              "value": "lidar_depth"
+            },
+            {
+              "attribute": "candidate_configuration",
+              "value": "lidar_rgb"
+            }
+          ]
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "independent_failure_modes"
+      }
+    ],
+    "priority": 60,
+    "certainty_factor": null,
+    "explanation": "Complementary sensing should be reviewed for common and distinct failure modes rather than presumed robust.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

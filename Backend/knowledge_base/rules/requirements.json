@@ -1,0 +1,211 @@
+[
+  {
+    "id": "R001",
+    "category": "requirements",
+    "when": {
+      "attribute": "navigation_type",
+      "value": "exploration"
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "mapping"
+      },
+      {
+        "attribute": "requirement",
+        "value": "localization"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "This project models autonomous exploration as needing map building and localization.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R002",
+    "category": "requirements",
+    "when": {
+      "attribute": "navigation_type",
+      "value": "predefined_map"
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "localization"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "Map-based navigation needs a pose relative to the existing map.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R003",
+    "category": "requirements",
+    "when": {
+      "any": [
+        {
+          "attribute": "localization",
+          "value": "required"
+        },
+        {
+          "attribute": "requirement",
+          "value": "localization"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "odometry"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "Localization needs pose estimation; motion measurements are useful supporting information.",
+    "source_ids": [
+      "SRC01",
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R004",
+    "category": "requirements",
+    "when": {
+      "any": [
+        {
+          "attribute": "robot_type",
+          "value": "line_follower"
+        },
+        {
+          "attribute": "line_following",
+          "value": "required"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "line_detection"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "Marked-line tracking requires a way to detect the line.",
+    "source_ids": [
+      "SRC03"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R005",
+    "category": "requirements",
+    "when": {
+      "attribute": "colour_recognition",
+      "value": "required"
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "colour_vision"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "Colour recognition requires colour-sensitive observations.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R006",
+    "category": "requirements",
+    "when": {
+      "attribute": "mapping",
+      "value": "3d"
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "mapping"
+      },
+      {
+        "attribute": "requirement",
+        "value": "spatial_depth"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "A 3D mapping objective requires spatial geometry information.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R007",
+    "category": "requirements",
+    "when": {
+      "attribute": "human_interaction",
+      "value": "frequent"
+    },
+    "then": [
+      {
+        "attribute": "verification_needed",
+        "value": "human_obstacle_risk"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "Shared workspaces need a separate obstacle-risk assessment; this is not a safety certification.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R008",
+    "category": "requirements",
+    "when": {
+      "any": [
+        {
+          "attribute": "reliability",
+          "value": "high"
+        },
+        {
+          "attribute": "redundancy",
+          "value": "required"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "requirement",
+        "value": "robustness_review"
+      }
+    ],
+    "priority": 85,
+    "certainty_factor": null,
+    "explanation": "High reliability or redundancy motivates complementary sensing and failure-mode review.",
+    "source_ids": [
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

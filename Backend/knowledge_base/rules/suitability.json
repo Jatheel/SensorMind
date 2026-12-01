@@ -1,0 +1,443 @@
+[
+  {
+    "id": "R019",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "mapping",
+          "value": "2d"
+        },
+        {
+          "attribute": "supports_geometric_scan",
+          "value": "lidar_2d"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "lidar_2d"
+      },
+      {
+        "attribute": "requirement",
+        "value": "mapping"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "2D scanning LiDAR is a candidate source of planar geometry.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R020",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "spatial_depth"
+        },
+        {
+          "attribute": "supports_spatial_depth",
+          "value": "depth_camera"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "depth_camera"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Depth sensing is a candidate for spatial geometry; verify actual field of view.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R021",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "colour_vision"
+        },
+        {
+          "attribute": "supports_colour_image",
+          "value": "rgb_camera"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "rgb_camera"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "RGB imaging provides colour observations for a compatible recognition algorithm.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R022",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "object_recognition",
+          "value": "required"
+        },
+        {
+          "attribute": "supports_colour_image",
+          "value": "rgb_camera"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "rgb_camera"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "recognition_algorithm"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Consider RGB imagery; recognition also requires a suitable algorithm and validation.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R023",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "line_detection"
+        },
+        {
+          "attribute": "line_contrast",
+          "value": "high"
+        },
+        {
+          "attribute": "supports_line_contrast",
+          "value": "ir_reflectance"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "ir_reflectance"
+      },
+      {
+        "attribute": "candidate_configuration",
+        "value": "line_basic"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Adequate measured contrast supports a reflectance-array candidate for marked paths.",
+    "source_ids": [
+      "SRC03"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R024",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "odometry"
+        },
+        {
+          "attribute": "supports_wheel_odometry",
+          "value": "wheel_encoder"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "wheel_encoder"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Wheel rotation can support odometry on a wheeled robot.",
+    "source_ids": [
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R025",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "obstacle_detection",
+          "value": "required"
+        },
+        {
+          "attribute": "supports_local_proximity",
+          "value": "ultrasonic"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "ultrasonic"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "proximity_coverage"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Fixed ultrasonic sensors are candidates for local proximity, not automatic full coverage.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R026",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "odometry"
+        },
+        {
+          "attribute": "supports_angular_motion",
+          "value": "imu"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "imu"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Inertial measurements complement wheel odometry.",
+    "source_ids": [
+      "SRC02"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R027",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "obstacle_detection",
+          "value": "required"
+        },
+        {
+          "attribute": "mounting_space",
+          "value": "limited"
+        },
+        {
+          "attribute": "detection_coverage",
+          "value": "front"
+        },
+        {
+          "attribute": "supports_local_proximity",
+          "value": "optical_tof"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "optical_tof"
+      },
+      {
+        "attribute": "candidate_configuration",
+        "value": "compact_proximity"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Compact optical ToF is a local proximity candidate if space is limited; check range and field of view.",
+    "source_ids": [
+      "SRC04"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R028",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "requirement",
+          "value": "odometry"
+        },
+        {
+          "any": [
+            {
+              "attribute": "lighting",
+              "value": "bright"
+            },
+            {
+              "attribute": "lighting",
+              "value": "normal"
+            }
+          ]
+        },
+        {
+          "attribute": "supports_visual_features",
+          "value": "rgb_camera"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "rgb_camera"
+      },
+      {
+        "attribute": "visual_localization_candidate",
+        "value": "yes"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "visual_features_and_compute"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Adequate lighting makes visual localization worth investigating, not automatically feasible.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R029",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "attribute": "operating_speed",
+          "value": "low"
+        },
+        {
+          "attribute": "budget",
+          "value": "low"
+        },
+        {
+          "attribute": "obstacle_detection",
+          "value": "required"
+        },
+        {
+          "attribute": "candidate_sensor",
+          "value": "ultrasonic"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_configuration",
+        "value": "basic_proximity"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Consider simple local proximity sensing for a low-speed, resource-constrained robot; verify real cost and coverage.",
+    "source_ids": [
+      "SRC01",
+      "POLICY01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  },
+  {
+    "id": "R030",
+    "category": "suitability",
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "attribute": "mapping",
+              "value": "2d"
+            },
+            {
+              "attribute": "navigation_type",
+              "value": "predefined_map"
+            }
+          ]
+        },
+        {
+          "attribute": "risk",
+          "value": "passive_vision"
+        },
+        {
+          "attribute": "supports_geometric_scan",
+          "value": "lidar_2d"
+        }
+      ]
+    },
+    "then": [
+      {
+        "attribute": "candidate_sensor",
+        "value": "lidar_2d"
+      },
+      {
+        "attribute": "lidar_low_light_candidate",
+        "value": "yes"
+      },
+      {
+        "attribute": "verification_needed",
+        "value": "geometric_features"
+      }
+    ],
+    "priority": 70,
+    "certainty_factor": null,
+    "explanation": "Geometric LiDAR deserves investigation when passive vision is at risk; geometry and model performance still matter.",
+    "source_ids": [
+      "SRC01"
+    ],
+    "validation_status": "draft",
+    "source_note": "Proposed interpretation or design heuristic; not a verbatim source rule or validated numerical assurance."
+  }
+]

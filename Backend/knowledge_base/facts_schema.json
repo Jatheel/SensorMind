@@ -1,0 +1,449 @@
+{
+  "inputs": {
+    "robot_type": {
+      "type": "enum",
+      "values": [
+        "warehouse",
+        "delivery",
+        "educational",
+        "line_follower",
+        "unknown"
+      ]
+    },
+    "navigation_type": {
+      "type": "enum",
+      "values": [
+        "fixed_path",
+        "predefined_map",
+        "exploration",
+        "unknown"
+      ]
+    },
+    "operating_speed": {
+      "type": "enum",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "unknown"
+      ]
+    },
+    "area_size": {
+      "type": "enum",
+      "values": [
+        "small",
+        "medium",
+        "large",
+        "unknown"
+      ]
+    },
+    "human_interaction": {
+      "type": "enum",
+      "values": [
+        "low",
+        "frequent",
+        "unknown"
+      ]
+    },
+    "obstacle_detection": {
+      "type": "enum",
+      "values": [
+        "required",
+        "optional",
+        "unknown"
+      ]
+    },
+    "mapping": {
+      "type": "enum",
+      "values": [
+        "none",
+        "2d",
+        "3d",
+        "unknown"
+      ]
+    },
+    "localization": {
+      "type": "enum",
+      "values": [
+        "required",
+        "optional",
+        "unknown"
+      ]
+    },
+    "object_recognition": {
+      "type": "enum",
+      "values": [
+        "required",
+        "optional",
+        "unknown"
+      ]
+    },
+    "colour_recognition": {
+      "type": "enum",
+      "values": [
+        "required",
+        "optional",
+        "unknown"
+      ]
+    },
+    "line_following": {
+      "type": "enum",
+      "values": [
+        "required",
+        "optional",
+        "unknown"
+      ]
+    },
+    "lighting": {
+      "type": "enum",
+      "values": [
+        "bright",
+        "normal",
+        "low",
+        "variable",
+        "unknown"
+      ]
+    },
+    "transparent_obstacles": {
+      "type": "enum",
+      "values": [
+        "present",
+        "absent",
+        "unknown"
+      ]
+    },
+    "reflective_surfaces": {
+      "type": "enum",
+      "values": [
+        "present",
+        "absent",
+        "unknown"
+      ]
+    },
+    "floor_condition": {
+      "type": "enum",
+      "values": [
+        "smooth",
+        "slippery",
+        "uneven",
+        "unknown"
+      ]
+    },
+    "dust": {
+      "type": "enum",
+      "values": [
+        "low",
+        "high",
+        "unknown"
+      ]
+    },
+    "overhanging_obstacles": {
+      "type": "enum",
+      "values": [
+        "present",
+        "absent",
+        "unknown"
+      ]
+    },
+    "budget": {
+      "type": "enum",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "unknown"
+      ]
+    },
+    "processing_capacity": {
+      "type": "enum",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "unknown"
+      ]
+    },
+    "power_availability": {
+      "type": "enum",
+      "values": [
+        "limited",
+        "adequate",
+        "unknown"
+      ]
+    },
+    "mounting_space": {
+      "type": "enum",
+      "values": [
+        "limited",
+        "adequate",
+        "unknown"
+      ]
+    },
+    "localization_accuracy": {
+      "type": "enum",
+      "values": [
+        "basic",
+        "moderate",
+        "high",
+        "unknown"
+      ]
+    },
+    "detection_coverage": {
+      "type": "enum",
+      "values": [
+        "front",
+        "surrounding",
+        "unknown"
+      ]
+    },
+    "reliability": {
+      "type": "enum",
+      "values": [
+        "standard",
+        "high",
+        "unknown"
+      ]
+    },
+    "redundancy": {
+      "type": "enum",
+      "values": [
+        "required",
+        "optional",
+        "unknown"
+      ]
+    },
+    "existing_sensors": {
+      "type": "sensor_list",
+      "values": [
+        "lidar_2d",
+        "rgb_camera",
+        "depth_camera",
+        "ultrasonic",
+        "ir_reflectance",
+        "imu",
+        "wheel_encoder",
+        "optical_tof"
+      ]
+    },
+    "observed_limitation": {
+      "type": "enum",
+      "values": [
+        "drift",
+        "missed_obstacles",
+        "poor_vision",
+        "other",
+        "unknown"
+      ]
+    },
+    "line_contrast": {
+      "type": "enum",
+      "values": [
+        "high",
+        "low",
+        "unknown"
+      ]
+    },
+    "hardware_compatibility": {
+      "type": "enum",
+      "values": [
+        "verified",
+        "incompatible",
+        "unknown"
+      ]
+    }
+  },
+  "assessment": {
+    "processing_fit": {
+      "type": "enum",
+      "values": [
+        "passes",
+        "fails",
+        "unknown"
+      ]
+    },
+    "budget_fit": {
+      "type": "enum",
+      "values": [
+        "passes",
+        "fails",
+        "unknown"
+      ]
+    },
+    "power_fit": {
+      "type": "enum",
+      "values": [
+        "passes",
+        "fails",
+        "unknown"
+      ]
+    },
+    "mounting_fit": {
+      "type": "enum",
+      "values": [
+        "passes",
+        "fails",
+        "unknown"
+      ]
+    },
+    "coverage_fit": {
+      "type": "enum",
+      "values": [
+        "passes",
+        "fails",
+        "unknown"
+      ]
+    },
+    "safety_verification": {
+      "type": "enum",
+      "values": [
+        "verified",
+        "not_verified",
+        "unknown"
+      ]
+    }
+  },
+  "system": {
+    "mode": [
+      "design",
+      "evaluation"
+    ],
+    "existing_configuration_known": [
+      "yes",
+      "no"
+    ],
+    "existing_sensor": [
+      "lidar_2d",
+      "rgb_camera",
+      "depth_camera",
+      "ultrasonic",
+      "ir_reflectance",
+      "imu",
+      "wheel_encoder",
+      "optical_tof"
+    ],
+    "existing_only": [
+      "lidar_2d",
+      "rgb_camera",
+      "depth_camera",
+      "ultrasonic",
+      "ir_reflectance",
+      "imu",
+      "wheel_encoder",
+      "optical_tof"
+    ]
+  },
+  "derived": {
+    "candidate_configuration": [
+      "basic_proximity",
+      "compact_proximity",
+      "depth_odometry",
+      "lidar_depth",
+      "lidar_odometry",
+      "lidar_rgb",
+      "lidar_ultrasonic",
+      "line_basic",
+      "line_proximity",
+      "visual_odometry"
+    ],
+    "candidate_sensor": [
+      "depth_camera",
+      "imu",
+      "ir_reflectance",
+      "lidar_2d",
+      "optical_tof",
+      "rgb_camera",
+      "ultrasonic",
+      "wheel_encoder"
+    ],
+    "evaluation_blocker": [
+      "budget",
+      "coverage",
+      "fixed_proximity_only_geometric_mapping",
+      "hardware_interface",
+      "mounting",
+      "power",
+      "processing"
+    ],
+    "evaluation_status": [
+      "provisional"
+    ],
+    "fusion_candidate": [
+      "encoder_imu"
+    ],
+    "fusion_method": [
+      "ekf"
+    ],
+    "lidar_low_light_candidate": [
+      "yes"
+    ],
+    "preference_policy": [
+      "prefer_simpler_feasible"
+    ],
+    "question_needed": [
+      "budget",
+      "existing_sensors",
+      "floor_condition",
+      "lighting",
+      "line_contrast",
+      "localization_accuracy",
+      "mapping",
+      "obstacle_detection",
+      "processing_capacity",
+      "transparent_obstacles"
+    ],
+    "requirement": [
+      "colour_vision",
+      "line_detection",
+      "localization",
+      "mapping",
+      "odometry",
+      "robustness_review",
+      "spatial_depth",
+      "vertical_coverage"
+    ],
+    "requirement_conflict": [
+      "exploration_mapping_none"
+    ],
+    "risk": [
+      "line_detection",
+      "optical_detection",
+      "passive_vision",
+      "wheel_slip"
+    ],
+    "verification_needed": [
+      "calibration_and_time_sync",
+      "complementary_target_test",
+      "depth_model_target_test",
+      "geometric_features",
+      "human_obstacle_risk",
+      "illumination_or_active_vision",
+      "independent_failure_modes",
+      "latency_and_stopping_distance",
+      "line_contrast_measurement",
+      "motion_and_mounting",
+      "optical_contamination",
+      "optical_target_detection",
+      "proximity_coverage",
+      "recognition_algorithm",
+      "resource_specifications",
+      "safety_performance",
+      "sensor_range",
+      "tof_range_and_fov",
+      "vertical_coverage",
+      "visual_features_and_compute"
+    ],
+    "visual_localization_candidate": [
+      "yes"
+    ],
+    "warning": [
+      "depth_optical_surfaces",
+      "encoder_only_slip",
+      "imu_only_drift",
+      "lidar_optical_returns",
+      "passive_rgb_low_light",
+      "reflectance_low_contrast",
+      "single_scan_plane",
+      "ultrasonic_limited_geometry"
+    ]
+  }
+}

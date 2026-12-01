@@ -1,0 +1,82 @@
+{
+  "line_basic": {
+    "sensors": [
+      "ir_reflectance"
+    ],
+    "description": "Marked-path sensing; add motor feedback and obstacle sensing as required.",
+    "status": "candidate_only"
+  },
+  "basic_proximity": {
+    "sensors": [
+      "ultrasonic"
+    ],
+    "description": "Local proximity candidate for a low-speed robot; verify coverage and stopping performance.",
+    "status": "candidate_only"
+  },
+  "compact_proximity": {
+    "sensors": [
+      "optical_tof"
+    ],
+    "description": "Compact local proximity candidate; verify range and field of view.",
+    "status": "candidate_only"
+  },
+  "lidar_odometry": {
+    "sensors": [
+      "lidar_2d",
+      "imu",
+      "wheel_encoder"
+    ],
+    "description": "2D geometric perception plus motion sensing; consider LiDAR SLAM/localization and EKF.",
+    "status": "candidate_only"
+  },
+  "visual_odometry": {
+    "sensors": [
+      "rgb_camera",
+      "imu",
+      "wheel_encoder"
+    ],
+    "description": "Visual localization candidate; verify visual features, illumination and compute.",
+    "status": "candidate_only"
+  },
+  "depth_odometry": {
+    "sensors": [
+      "depth_camera",
+      "imu",
+      "wheel_encoder"
+    ],
+    "description": "Spatial perception and motion sensing; verify range, algorithm and compute.",
+    "status": "candidate_only"
+  },
+  "line_proximity": {
+    "sensors": [
+      "ir_reflectance",
+      "ultrasonic"
+    ],
+    "description": "Marked-path sensing with complementary local proximity measurements.",
+    "status": "candidate_only"
+  },
+  "lidar_rgb": {
+    "sensors": [
+      "lidar_2d",
+      "rgb_camera"
+    ],
+    "description": "Geometric scanning and colour vision; may need additional odometry.",
+    "status": "candidate_only"
+  },
+  "lidar_ultrasonic": {
+    "sensors": [
+      "lidar_2d",
+      "ultrasonic"
+    ],
+    "description": "Complementary modalities for potential optical blind spots; verify placement and actual performance.",
+    "status": "candidate_only"
+  },
+  "lidar_depth": {
+    "sensors": [
+      "lidar_2d",
+      "depth_camera"
+    ],
+    "description": "Potential complementary vertical coverage; verify field of view.",
+    "status": "candidate_only"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R065",
+    "description": "Mark a particular configuration feasible only after mandatory checks pass.",
+    "status": "phase_5_pending"
+  },
+  {
+    "id": "R066",
+    "description": "Mark individual configuration candidates provisional if necessary evidence is missing.",
+    "status": "phase_5_pending"
+  },
+  {
+    "id": "R067",
+    "description": "Rank individually evaluated feasible configurations by preferences.",
+    "status": "phase_5_pending"
+  },
+  {
+    "id": "R068",
+    "description": "Return other feasible configurations as alternatives.",
+    "status": "phase_5_pending"
+  },
+  {
+    "id": "R069",
+    "description": "Explain infeasibility only after the candidate search and mandatory checks are complete.",
+    "status": "phase_5_pending"
+  },
+  {
+    "id": "R070",
+    "description": "Assemble the final consultation recommendation from actual evidence and traces.",
+    "status": "phase_5_pending"
+  }
+]
